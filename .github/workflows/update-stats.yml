@@ -1,0 +1,47 @@
+name: Update profile stats
+
+on:
+  push:
+    branches: [main]
+  watch:
+    types: [started]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: profile-stats
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Refresh stats from GitHub
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          user="users/$GITHUB_REPOSITORY_OWNER"
+          profile=$(gh api "$user")
+          repos=$(jq -e '.public_repos' <<< "$profile")
+          followers=$(jq -e '.followers' <<< "$profile")
+          stars=$(gh api --paginate "$user/repos?type=owner&per_page=100" \
+            --jq '.[].stargazers_count' | jq -s 'add // 0')
+
+          sed -Ei \
+            -e "/id=\"repos\"/s/>[0-9]+</>$repos</" \
+            -e "/id=\"stars\"/s/>[0-9]+</>$stars</" \
+            -e "/id=\"followers\"/s/>[0-9]+</>$followers</" \
+            assets/stats.svg
+
+      - name: Commit only changed stats
+        run: |
+          git diff --quiet -- assets/stats.svg && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update profile stats' -- assets/stats.svg
+          git push
