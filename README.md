@@ -1,23 +1,11 @@
-<div align="center">
+<p align="center">
+  <img src="assets/header.svg" width="800" alt="Reloot">
+</p>
 
-<img src="assets/header.svg" width="800" alt="Reloot">
-
-<br><br>
-
-<img src="assets/tabs-profile.svg" width="480" alt="Profile">
-
-<a href="https://github.com/meetreloot"><img src="assets/card-github.svg" width="480" alt="GitHub @meetreloot"></a>
-
-<img src="assets/stats.svg" width="480" alt="GitHub stats">
-
-<a href="https://t.me/meetreloot"><img src="assets/card-telegram.svg" width="480" alt="Telegram @meetreloot"></a>
-
-<img src="assets/langs.svg" width="480" alt="Languages: Russian, English">
-
-<br>
-
-<img src="assets/tabs-projects.svg" width="480" alt="Projects">
-
-<a href="https://next-tools.xeroxwillx.workers.dev"><img src="assets/card-nexttools.svg" width="480" alt="NextTools - Roblox UI builder"></a>
-
-</div>
+<p align="center">
+  <a href="README.md"><img src="assets/tab-profile-active.svg" width="50%" height="84" alt="Profile"></a><a href="PROJECTS.md"><img src="assets/tab-projects.svg" width="50%" height="84" alt="Projects"></a><br>
+  <img src="assets/stats.svg" width="800" alt="GitHub repositories, stars and followers"><br>
+  <a href="https://github.com/meetreloot"><img src="assets/card-github.svg" width="800" alt="GitHub @meetreloot"></a><br>
+  <a href="https://t.me/meetreloot"><img src="assets/card-telegram.svg" width="800" alt="Telegram @meetreloot"></a><br>
+  <img src="assets/langs.svg" width="800" alt="Languages: Russian, English">
+</p>

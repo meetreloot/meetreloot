@@ -1,8 +1,11 @@
-name: Update profile stats
+name: Update profile stats and avatar
 
 on:
   push:
-    branches: [main]
+    paths:
+      - .github/workflows/update-stats.yml
+      - assets/header.svg
+      - assets/stats.svg
   watch:
     types: [started]
   schedule:
@@ -12,7 +15,7 @@ on:
 permissions:
   contents: write
 
-concurrency: profile-stats
+concurrency: profile-stats-${{ github.ref }}
 
 jobs:
   update:
@@ -38,10 +41,34 @@ jobs:
             -e "/id=\"followers\"/s/>[0-9]+</>$followers</" \
             assets/stats.svg
 
-      - name: Commit only changed stats
+      # SVGs displayed via <img> cannot load remote images. Embed a 2x copy.
+      - name: Refresh the embedded avatar
+        if: github.event_name != 'watch'
+        continue-on-error: true
+        shell: python
         run: |
-          git diff --quiet -- assets/stats.svg && exit 0
+          import base64
+          import re
+          from pathlib import Path
+          from urllib.request import urlopen
+
+          with urlopen('https://avatars.githubusercontent.com/u/345158841?s=224&v=4', timeout=15) as response:
+              mime = response.headers.get_content_type()
+              image = response.read()
+              if not image or mime not in {'image/png', 'image/jpeg', 'image/webp', 'image/gif'}:
+                  raise ValueError('Expected an avatar image')
+
+          header = Path('assets/header.svg')
+          uri = f'data:{mime};base64,{base64.b64encode(image).decode("ascii")}'
+          svg, count = re.subn(r'(<image id="avatar"[^>]*href=")[^"]*', rf'\g<1>{uri}', header.read_text())
+          if count != 1:
+              raise ValueError('Expected one avatar in the header')
+          header.write_text(svg)
+
+      - name: Commit only changed profile images
+        run: |
+          git diff --quiet -- assets/stats.svg assets/header.svg && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update profile stats' -- assets/stats.svg
+          git commit -m 'Refresh GitHub profile images' -- assets/stats.svg assets/header.svg
           git push
