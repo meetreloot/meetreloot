@@ -11,6 +11,10 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+  # GitHub's scheduler is best-effort and can run hours late. To refresh on
+  # demand, POST /repos/{owner}/{repo}/dispatches with event_type=profile-stats.
+  repository_dispatch:
+    types: [profile-stats]
 
 permissions:
   contents: write
@@ -22,6 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install image tools
+        continue-on-error: true
+        run: python3 -m pip install --quiet --disable-pip-version-check --target "$RUNNER_TEMP/pylibs" pillow
 
       - name: Refresh stats from GitHub
         shell: bash
@@ -46,17 +54,42 @@ jobs:
         if: github.event_name != 'watch'
         continue-on-error: true
         shell: python
+        env:
+          PYLIBS: ${{ runner.temp }}/pylibs
         run: |
           import base64
+          import io
+          import os
           import re
+          import sys
           from pathlib import Path
-          from urllib.request import urlopen
+          from urllib.request import Request, urlopen
 
-          with urlopen('https://avatars.githubusercontent.com/u/345158841?s=224&v=4', timeout=15) as response:
+          sys.path.insert(0, os.environ['PYLIBS'])
+
+          request = Request(
+              'https://avatars.githubusercontent.com/u/345158841?s=224&v=4',
+              headers={'User-Agent': 'meetreloot-profile-workflow'},
+          )
+          with urlopen(request, timeout=15) as response:
               mime = response.headers.get_content_type()
-              image = response.read()
-              if not image or mime not in {'image/png', 'image/jpeg', 'image/webp', 'image/gif'}:
-                  raise ValueError('Expected an avatar image')
+              image = response.read(2_000_001)
+              if not image or len(image) > 2_000_000:
+                  raise ValueError('Expected an avatar image under 2 MB')
+              if mime not in {'image/png', 'image/jpeg', 'image/webp', 'image/gif'}:
+                  raise ValueError(f'Unexpected avatar content type: {mime}')
+
+          # WebP keeps the embedded header much smaller than the source JPEG.
+          try:
+              from PIL import Image
+
+              buffer = io.BytesIO()
+              Image.open(io.BytesIO(image)).convert('RGB').save(buffer, 'WEBP', quality=82, method=6)
+              converted = buffer.getvalue()
+              if 0 < len(converted) < len(image):
+                  image, mime = converted, 'image/webp'
+          except Exception as error:
+              print(f'Keeping the original avatar encoding: {error}')
 
           header = Path('assets/header.svg')
           uri = f'data:{mime};base64,{base64.b64encode(image).decode("ascii")}'
@@ -71,4 +104,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh GitHub profile images' -- assets/stats.svg assets/header.svg
-          git push
+          git push || { git pull --rebase && git push; }

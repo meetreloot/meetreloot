@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="84" viewBox="0 0 280 84" preserveAspectRatio="xMaxYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">Profile</title>
+  <desc id="desc">Active profile tab</desc>
+  <path fill="#261E19" d="M42 0H280V84H42a42 42 0 0 1 0-84Z"/>
+  <rect x="6" y="6" width="274" height="72" rx="36" fill="#5A4132"/>
+  <text x="143" y="50" text-anchor="middle" font-family="Roboto,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" font-weight="600" fill="#F4DECF">Profile</text>
+  <rect x="127" y="61" width="32" height="3" rx="1.5" fill="#FFB77C"/>
+</svg>

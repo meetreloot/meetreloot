@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="84" viewBox="0 0 280 84" preserveAspectRatio="xMaxYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">Profile</title>
+  <desc id="desc">profile tab</desc>
+  <path fill="#261E19" d="M42 0H280V84H42a42 42 0 0 1 0-84Z"/>
+  <text x="143" y="50" text-anchor="middle" font-family="Roboto,'Segoe UI',Helvetica,Arial,sans-serif" font-size="28" font-weight="500" fill="#D7C3B7">Profile</text>
+</svg>
