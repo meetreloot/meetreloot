@@ -1,0 +1,29 @@
+name: Validate profile assets
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check pages and SVGs
+        run: python3 scripts/check_profile.py
+
+      - name: Check workflow files
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check --target "$RUNNER_TEMP/pylibs" pyyaml
+          PYTHONPATH="$RUNNER_TEMP/pylibs" python3 - <<'PY'
+          import pathlib
+          import yaml
+
+          for path in sorted(pathlib.Path('.github/workflows').glob('*.yml')):
+              yaml.safe_load(path.read_text())
+              print(f'{path}: valid YAML')
+          PY

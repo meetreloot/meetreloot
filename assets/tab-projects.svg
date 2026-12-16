@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="84" viewBox="0 0 400 84" preserveAspectRatio="xMinYMid meet">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="84" viewBox="0 0 400 84" preserveAspectRatio="xMinYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">Projects</title>
+  <desc id="desc">projects tab</desc>
   <path fill="#261E19" d="M0 0H358a42 42 0 0 1 0 84H0Z"/>
   <text x="197" y="50" text-anchor="middle" font-family="Roboto,'Segoe UI',Helvetica,Arial,sans-serif" font-size="23" font-weight="500" fill="#D7C3B7">Projects</text>
 </svg>

@@ -1,0 +1,6 @@
+name = "meetreloot-profile-refresh"
+main = "worker.js"
+compatibility_date = "2026-12-16"
+
+[triggers]
+crons = ["17 * * * *", "47 * * * *"]

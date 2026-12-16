@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="80" viewBox="0 0 480 80" role="img" aria-labelledby="title desc">
+  <title id="title">NextTools</title>
+  <desc id="desc">Roblox UI builder — opens next-tools.xeroxwillx.workers.dev</desc>
+<rect width="480" height="80" rx="28" fill="#261E19"/>
+<rect x="20" y="16" width="48" height="48" rx="24" fill="#FFD84D"></rect>
+<path transform="translate(32.5 28.5) scale(.9)" d="M4 20V4l16 16V4" fill="none" stroke="#2B2200" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="37" font-size="16" font-weight="500" fill="#F0DFD6" font-family="Roboto,'Segoe UI',Helvetica,Arial,sans-serif">NextTools</text>
+<text x="84" y="57" font-size="14" fill="#D7C3B7" font-family="Roboto,'Segoe UI',Helvetica,Arial,sans-serif">Roblox UI builder</text><path transform="translate(436 28)" d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" fill="#D7C3B7"/></svg>
