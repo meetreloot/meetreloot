@@ -3,7 +3,7 @@
   <desc id="desc">Public repositories, total stars and followers</desc>
   <g transform="translate(0 0)">
     <rect width="154" height="76" rx="24" fill="#261E19"/>
-    <text x="77" y="36" text-anchor="middle" font-size="24" font-weight="500" fill="#FFB77C" font-family="Roboto,'Segoe UI',Helvetica,Arial,sans-serif" id="repos">3</text>
+    <text x="77" y="36" text-anchor="middle" font-size="24" font-weight="500" fill="#FFB77C" font-family="Roboto,'Segoe UI',Helvetica,Arial,sans-serif" id="repos">4</text>
     <text x="77" y="56" text-anchor="middle" font-size="12" fill="#D7C3B7" letter-spacing=".4" font-family="Roboto,'Segoe UI',Helvetica,Arial,sans-serif">Repos</text>
   </g>
   <g transform="translate(163 0)">
